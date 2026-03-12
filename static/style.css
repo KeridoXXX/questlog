@@ -1,0 +1,59 @@
+@font-face {
+    font-family: "morpheus";
+    src: url("/static/fonts/morpheus.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "friz-quadrata";
+    src: url("/static/fonts/friz-quadrata.woff2") format("woff2");
+}
+
+
+body {
+    h1, h2, h3, h4, h5, h6 {
+        font-family: "morpheus", sans-serif;
+    }
+
+    h1 {
+    font-size: 2.25rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    h3 {
+        font-size: 1.25rem;
+    }
+
+    p, li, span, button {
+        font-family: "friz-quadrata", sans-serif;
+        line-height: 1;
+    }
+}
+
+
+
+/* .button {
+    font-family: "friz-quadrata", sans-serif;
+
+    background-color: red;
+} */
+
+.shadowtext {
+    text-shadow: 1px 1px 0px black;
+}
+
+.btn-primary {
+    background-color: rgb(220, 38, 38);
+    color: rgb(172, 255, 0);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.125rem;
+    border: 1px solid rgb(55, 65, 81);
+    text-shadow: 1px 1px 0px black;
+    cursor: pointer;
+    font-family: "friz-quadrata", sans-serif;
+    &:hover {
+        background-color: rgb(180, 38, 38);
+    }
+}

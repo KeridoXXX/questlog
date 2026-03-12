@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="show-me-user"></div>
+    <h1 id="custom-quest-log" class="text-2xl font-bold text-center mt-8"></h1>
+    <div class="flex justify-center mt-2">
+        
+        <div class="flex w-[75vw] h-[80vh]">
+            <div class="bg-gray-400 w-1/2 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-center">Your Quests</h2>
+                    <ul class="flex flex-col gap-2 py-4" id="quest-list">
+                    </ul>
+                </div>
+                <div class="mb-4 mx-4">
+                    <button id="create-quest" class="btn-primary">create new quest</button>
+                </div>
+            </div>
+            <div class="bg-green-200 w-1/2 flex flex-col justify-between">
+                <!-- VIEW MODE: Show quest details -->
+                <div id="view-mode">
+                    <h2 class="text-center">Quest description</h2>
+                    <div class="p-4" id="quest-details">
+                        <h3 class="font-semibold">Quest Title</h3>
+                        <p class="mt-2">Quest description goes here.</p>
+                    </div>
+                </div>
+
+                <!-- EDIT/CREATE MODE: Show form -->
+                <div id="edit-mode" style="display: none;" class="flex flex-col">
+                    <h2 class="text-center">Edit Quest</h2>
+                    <form id="quest-form" class="flex flex-col gap-4 p-4">
+                        <div>
+                            <label for="quest-title" class="block text-sm font-semibold">Title:</label>
+                            <input type="text" id="quest-title" name="title" class="w-full px-2 py-1 border rounded" required>
+                        </div>
+                        <div>
+                            <label for="quest-description" class="block text-sm font-semibold">Description:</label>
+                            <textarea id="quest-description" name="description" class="w-full px-2 py-1 border rounded" rows="5" required></textarea>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- VIEW MODE: complete/edit/abandon buttons -->
+                <div id="action-buttons" class="flex justify-between mx-4 mb-4">
+                    <button id="complete-quest" class="btn-primary">complete</button>
+                    <button id="edit-quest" class="btn-primary">edit</button>
+                    <button id="abandon-quest" class="btn-primary">abandon</button>
+                </div>
+
+                <!-- EDIT/CREATE MODE: accept/cancel buttons -->
+                <div id="form-buttons" style="display: none;" class="flex justify-around mb-4 gap-2">
+                    <button id="accept-quest" class="btn-primary">Accept</button>
+                    <button id="cancel-quest" class="btn-primary">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="/static/quests.js"></script>
+</body>
+</html>
