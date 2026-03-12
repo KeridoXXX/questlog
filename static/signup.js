@@ -1,3 +1,4 @@
+
 const form = document.getElementById("signup-form");
 const errorDiv = document.getElementById("error-message");
 const successDiv = document.getElementById("success-message");

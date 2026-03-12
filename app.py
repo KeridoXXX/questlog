@@ -122,14 +122,17 @@ def update_quest(quest_id):
     data = request.get_json() # get json instead of formfields
     title = data.get("title", "").strip()
     description = data.get("description", "").strip()
-    is_completed = data.get("is_completed", False)
+    is_completed = data.get("is_completed")  # Don't set a default value
 
     cursor = db.cursor()
 
-    if is_completed is not None: #uncertain exactly what this means
+    # Check if is_completed was explicitly provided in the request
+    if "is_completed" in data:
+        # Only update completed status
         query = "UPDATE quests SET is_completed = %s WHERE quest_id = %s"
         cursor.execute(query, (is_completed, quest_id))
     else:
+        # Update title and description
         query = "UPDATE quests SET title = %s, description = %s WHERE quest_id = %s"
         cursor.execute(query, (title, description, quest_id))
     db.commit()
